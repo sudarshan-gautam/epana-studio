@@ -1,0 +1,149 @@
+{
+  "name": "epana-studio",
+  "displayName": "ePana Studio by Sudarshan Gautam — PDF, Office & Markdown",
+  "description": "All-in-One PDF Annotator, Markdown Live Editor, Word (DOCX), Excel (XLSX/CSV) & HTML Multi-Viewport Viewer for VS Code.",
+  "version": "1.0.0",
+  "publisher": "SudarshanGautam",
+  "author": {
+    "name": "Sudarshan Gautam"
+  },
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sudarshan-gautam/epana-studio.git"
+  },
+  "homepage": "https://github.com/sudarshan-gautam/epana-studio#readme",
+  "bugs": {
+    "url": "https://github.com/sudarshan-gautam/epana-studio/issues"
+  },
+  "keywords": [
+    "pdf",
+    "pdf viewer",
+    "pdf annotator",
+    "markdown",
+    "wysiwyg",
+    "docx",
+    "word",
+    "xlsx",
+    "excel",
+    "csv",
+    "html preview"
+  ],
+  "categories": [
+    "Visualization",
+    "Formatters",
+    "Other"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onCustomEditor:docview.pdfEditor",
+    "onCustomEditor:docview.docxEditor",
+    "onCustomEditor:docview.xlsxEditor",
+    "onCustomEditor:docview.markdownEditor",
+    "onCustomEditor:docview.htmlPreview",
+    "onCommand:docview.openWithDocView"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "docview.pdfEditor",
+        "displayName": "ePana Studio: PDF Viewer & Annotator",
+        "selector": [
+          {
+            "filenamePattern": "*.pdf"
+          }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "docview.docxEditor",
+        "displayName": "ePana Studio: Word (DOCX) Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.docx"
+          }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "docview.xlsxEditor",
+        "displayName": "ePana Studio: Spreadsheet (XLSX/CSV) Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.xlsx"
+          },
+          {
+            "filenamePattern": "*.xls"
+          },
+          {
+            "filenamePattern": "*.csv"
+          }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "docview.markdownEditor",
+        "displayName": "ePana Studio: Markdown Live Editor",
+        "selector": [
+          {
+            "filenamePattern": "*.md"
+          }
+        ],
+        "priority": "option"
+      },
+      {
+        "viewType": "docview.htmlPreview",
+        "displayName": "ePana Studio: HTML Multi-Viewport Preview",
+        "selector": [
+          {
+            "filenamePattern": "*.html"
+          },
+          {
+            "filenamePattern": "*.htm"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      {
+        "command": "docview.openWithDocView",
+        "title": "ePana Studio: Open in Viewer",
+        "icon": "$(eye)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "docview.openWithDocView",
+          "when": "resourceExtname =~ /\\.(pdf|docx|xlsx|xls|csv|md|html|htm)$/i",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "package": "npm run build && npx vsce package"
+  },
+  "dependencies": {
+    "mammoth": "^1.8.0",
+    "marked": "^15.0.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.2",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0"
+  }
+}
